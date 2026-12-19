@@ -23,7 +23,16 @@
 	networking.networkmanager.enable = true;
 
 # Set your time zone.
-# time.timeZone = "Europe/Amsterdam";
+time.timeZone = "Europe/Rome";
+
+hardware.pulseaudio.enable = false;
+services.pipewire = {
+  enable = true;
+  alsa.enable = true;
+  alsa.support32Bit = true;
+  pulse.enable = true;
+  jack.enable = true;
+};
 
 # Configure network proxy if necessary
 # networking.proxy.default = "http://user:password@proxy:port/";
@@ -48,8 +57,8 @@ services.xserver.windowManager.dwm = {
     src = pkgs.fetchFromGitHub {
       owner = "peffogim";
       repo = "dwm";
-      rev = "main";
-      hash = "sha256-SGgLChBdxl2olOiXMFD/BnIGw0gWfM/k3iVAnZCb9zA=";
+      rev = "3ff06fc1ab667cd135d99690a216ee12e7e5d8b9";
+      hash = "sha256-oQ2XR0Pz/8wMQ1Jq4L257fT82vQkWp1VcK4hwv3in3U=";
     };
   });
 };
@@ -93,6 +102,7 @@ services.xserver.windowManager.dwm = {
 		gnumake
 		alacritty
 		picom
+		pavucontrol
 	];
 
 # Some programs need SUID wrappers, can be configured further or are
