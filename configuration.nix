@@ -63,20 +63,14 @@ services.xserver.windowManager.dwm = {
   });
 };
 
+
+
 # Configure keymap in X11
 # services.xserver.xkb.layout = "us";
 # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
 # Enable CUPS to print documents.
 # services.printing.enable = true;
-
-# Enable sound.
-# services.pulseaudio.enable = true;
-# OR
-# services.pipewire = {
-#   enable = true;
-#   pulse.enable = true;
-# };
 
 # Enable touchpad support (enabled default in most desktopManager).
 # services.libinput.enable = true;
@@ -87,24 +81,52 @@ services.xserver.windowManager.dwm = {
 		extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
 	};
 
+programs.slock.enable = true;
+
+programs.zsh = 
+{
+	enable = true;
+	oh-my-zsh = 
+	{
+		enable = true;
+		plugins = [ "sudo" ];
+		theme = "robbyrussell";
+	};
+
+};
+users.defaultUserShell = pkgs.zsh;
 
 # List packages installed in system profile.
 # You can use https://search.nixos.org/ to find more packages (and options).
-	environment.systemPackages = with pkgs; [
-		neovim
-		git
-		dmenu
-		xclip
-		xsel
-		xorg-server
-		librewolf
-		gcc
-		gnumake
-		alacritty
-		picom
-		pavucontrol
-	];
+environment.systemPackages = with pkgs; 
+[
+	neovim
+	git
+	dmenu
+	xclip
+	xsel
+	xorg-server
+	librewolf
+	gcc
+	gnumake
+	alacritty
+	picom
+	pavucontrol
+];
 
+
+fonts.packages = with pkgs; 
+[
+  nerd-fonts.jetbrains-mono
+];
+
+nix.gc = {
+  automatic = true;
+  dates = "weekly"; # es. daily, weekly, monthly
+  options = "--delete-older-than 30d";
+};
+
+nix.settings.auto-optimise-store = true;
 # Some programs need SUID wrappers, can be configured further or are
 # started in user sessions.
 # programs.mtr.enable = true;
