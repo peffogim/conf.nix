@@ -34,17 +34,21 @@ services.pipewire = {
   jack.enable = true;
 };
 
-# Configure network proxy if necessary
-# networking.proxy.default = "http://user:password@proxy:port/";
-# networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+services.flatpak.enable = true;
+xdg.portal = 
+{
+  enable = true;
+  extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  config.common.default = [ "gtk" ];
+};
 
-# Select internationalisation properties.
-# i18n.defaultLocale = "en_US.UTF-8";
-# console = {
-#   font = "Lat2-Terminus16";
-#   keyMap = "us";
-#   useXkbConfig = true; # use xkb.options in tty.
-# };
+systemd.services.flatpak-repo = {
+  wantedBy = [ "multi-user.target" ];
+  path = [ pkgs.flatpak ];
+  script = ''
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  '';
+};
 
 # Enable the X11 windowing system.
 services.xserver.enable = true;
@@ -86,6 +90,12 @@ programs.slock.enable = true;
 programs.zsh = 
 {
 	enable = true;
+
+	shellAliases = 
+	{
+		nrs = "sudo nixos-rebuild switch";
+	};
+
 	oh-my-zsh = 
 	{
 		enable = true;
@@ -113,7 +123,6 @@ environment.systemPackages = with pkgs;
 	picom
 	pavucontrol
 ];
-
 
 fonts.packages = with pkgs; 
 [
