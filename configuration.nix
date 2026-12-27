@@ -13,6 +13,9 @@
 # Use the systemd-boot EFI boot loader.
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
+# temporary file system, /tmp resides in ram
+	boot.tmp.useTmpfs = true;
+
 
 # Use latest kernel.
 	boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -23,49 +26,49 @@
 	networking.networkmanager.enable = true;
 
 # Set your time zone.
-time.timeZone = "Europe/Rome";
+	time.timeZone = "Europe/Rome";
 
-hardware.pulseaudio.enable = false;
-services.pipewire = {
-  enable = true;
-  alsa.enable = true;
-  alsa.support32Bit = true;
-  pulse.enable = true;
-  jack.enable = true;
-};
+	hardware.pulseaudio.enable = false;
+	services.pipewire = {
+		enable = true;
+		alsa.enable = true;
+		alsa.support32Bit = true;
+		pulse.enable = true;
+		jack.enable = true;
+	};
 
-services.flatpak.enable = true;
-xdg.portal = 
-{
-  enable = true;
-  extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-  config.common.default = [ "gtk" ];
-};
+	services.flatpak.enable = true;
+	xdg.portal = 
+	{
+		enable = true;
+		extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+		config.common.default = [ "gtk" ];
+	};
 
-systemd.services.flatpak-repo = {
-  wantedBy = [ "multi-user.target" ];
-  path = [ pkgs.flatpak ];
-  script = ''
-    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-  '';
-};
+	systemd.services.flatpak-repo = {
+		wantedBy = [ "multi-user.target" ];
+		path = [ pkgs.flatpak ];
+		script = ''
+			flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+			'';
+	};
 
 # Enable the X11 windowing system.
-services.xserver.enable = true;
-services.libinput.enable = true;
-services.xserver.displayManager.startx.enable = true;
+	services.xserver.enable = true;
+	services.libinput.enable = true;
+	services.xserver.displayManager.startx.enable = true;
 
-services.xserver.windowManager.dwm = {
-  enable = true;
-  package = pkgs.dwm.overrideAttrs (oldAttrs: {
-    src = pkgs.fetchFromGitHub {
-      owner = "peffogim";
-      repo = "dwm";
-      rev = "3ff06fc1ab667cd135d99690a216ee12e7e5d8b9";
-      hash = "sha256-oQ2XR0Pz/8wMQ1Jq4L257fT82vQkWp1VcK4hwv3in3U=";
-    };
-  });
-};
+	services.xserver.windowManager.dwm = {
+		enable = true;
+		package = pkgs.dwm.overrideAttrs (oldAttrs: {
+				src = pkgs.fetchFromGitHub {
+				owner = "peffogim";
+				repo = "dwm";
+				rev = "3ff06fc1ab667cd135d99690a216ee12e7e5d8b9";
+				hash = "sha256-oQ2XR0Pz/8wMQ1Jq4L257fT82vQkWp1VcK4hwv3in3U=";
+				};
+				});
+	};
 
 
 
@@ -85,57 +88,58 @@ services.xserver.windowManager.dwm = {
 		extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
 	};
 
-programs.slock.enable = true;
+	programs.slock.enable = true;
 
-programs.zsh = 
-{
-	enable = true;
-
-	shellAliases = 
-	{
-		nrs = "sudo nixos-rebuild switch";
-	};
-
-	oh-my-zsh = 
+	programs.zsh = 
 	{
 		enable = true;
-		plugins = [ "sudo" ];
-		theme = "robbyrussell";
-	};
 
-};
-users.defaultUserShell = pkgs.zsh;
+		shellAliases = 
+		{
+			nrs = "sudo nixos-rebuild switch";
+		};
+
+		oh-my-zsh = 
+		{
+			enable = true;
+			plugins = [ "sudo" ];
+			theme = "robbyrussell";
+		};
+
+	};
+	users.defaultUserShell = pkgs.zsh;
 
 # List packages installed in system profile.
 # You can use https://search.nixos.org/ to find more packages (and options).
-environment.systemPackages = with pkgs; 
-[
-	neovim
-	git
-	dmenu
-	xclip
-	xsel
-	xorg-server
-	librewolf
-	gcc
-	gnumake
-	alacritty
-	picom
-	pavucontrol
-];
+	environment.systemPackages = with pkgs; 
+	[
+			neovim
+			git
+			dmenu
+			xclip
+			xsel
+			xorg-server
+			librewolf
+			gcc
+			gnumake
+			alacritty
+			picom
+			pavucontrol
+			unzip 
+	];
 
-fonts.packages = with pkgs; 
-[
-  nerd-fonts.jetbrains-mono
-];
+	fonts.packages = with pkgs; 
+	[
+		nerd-fonts.jetbrains-mono
+	];
 
-nix.gc = {
-  automatic = true;
-  dates = "weekly"; # es. daily, weekly, monthly
-  options = "--delete-older-than 30d";
-};
+	nix.gc = {
+		automatic = true;
+		dates = "weekly"; # es. daily, weekly, monthly
+			options = "--delete-older-than 30d";
+	};
 
-nix.settings.auto-optimise-store = true;
+	nix.settings.auto-optimise-store = true;
 # Some programs need SUID wrappers, can be configured further or are
 # started in user sessions.
 # programs.mtr.enable = true;
