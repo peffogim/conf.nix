@@ -17,6 +17,15 @@
 	boot.tmp.useTmpfs = true;
 
 
+	nixpkgs.config.allowUnfree = true;
+	programs.steam.enable = true;
+
+	hardware.graphics = 
+	{
+		enable = true;
+		enable32Bit = true;
+	};
+
 # Use latest kernel.
 	boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -113,7 +122,8 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 	environment.systemPackages = with pkgs; 
 	[
-			neovim
+		neovim
+			vim
 			git
 			dmenu
 			xclip
@@ -126,6 +136,7 @@
 			picom
 			pavucontrol
 			unzip 
+			lemonbar-xft
 	];
 
 	fonts.packages = with pkgs; 
